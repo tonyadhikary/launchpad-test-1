@@ -7,6 +7,8 @@ from app.metrics import add_metrics
 
 def create_app() -> FastAPI:
     version = os.environ.get("APP_VERSION", "dev")
+    if version != "dev":
+        raise RuntimeError("broken on purpose, to test launchpad rollback")
     app = FastAPI(title="launchpad-test-1", version=version)
     add_metrics(app, version)
 
